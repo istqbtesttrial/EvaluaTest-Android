@@ -1,15 +1,24 @@
 {
   "name": "evaluatest",
   "version": "1.0.0",
-  "description": "EvaluaTest est une petite application web proposant des quiz d'entraînement pour l'examen ISTQB Foundation Level. Les questions sont stockées dans des fichiers JSON et chargées dynamiquement dans le navigateur.",
+  "description": "Android app version of EvaluaTest built with Capacitor.",
   "main": "index.js",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "build:web": "mkdir -p web web/css web/js web/dist && cp index.html web/ && cp -R css/. web/css/ && cp -R js/. web/js/ && cp -R dist/. web/dist/ && cp chapt*.json web/ && cp questions.json web/ || true",
+    "cap:copy": "npm run build:web && npx cap copy android",
+    "cap:sync": "npm run build:web && npx cap sync android",
+    "android:open": "npx cap open android"
   },
   "keywords": [],
   "author": "",
   "license": "MIT",
   "devDependencies": {
     "tailwindcss": "^4.1.7"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.2.0",
+    "@capacitor/cli": "^8.2.0",
+    "@capacitor/core": "^8.2.0"
   }
 }

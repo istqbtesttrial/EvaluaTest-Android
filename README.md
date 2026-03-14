@@ -109,3 +109,36 @@ Le projet peut être servi localement ou publié via **GitHub Pages**.
 - ajouter de vrais tests automatisés
 - clarifier davantage la structure des données
 - découper progressivement le JavaScript principal pour faciliter la maintenance
+
+
+## Version Android (Capacitor)
+
+Cette repo contient désormais une base Android avec Capacitor.
+
+### Commandes utiles
+
+```bash
+npm install
+npm run cap:sync
+npm run android:open
+```
+
+### Structure
+
+- `web/` : assets web embarqués dans l'app Android
+- `android/` : projet natif Android généré par Capacitor
+- `capacitor.config.json` : configuration Capacitor
+
+### Workflow
+
+Après une modification du frontend web :
+
+```bash
+npm run cap:sync
+```
+
+Puis ouvre Android Studio avec :
+
+```bash
+npm run android:open
+```
