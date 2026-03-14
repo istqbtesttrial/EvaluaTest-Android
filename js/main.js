@@ -1,3 +1,4 @@
+import { initNativeShell } from './app-native.js';
 import { validateCredentials } from './auth.js';
 import { EXAM_DURATION } from './constants.js';
 import {
@@ -307,6 +308,8 @@ function retryExam() {
 /* ================================
     FONCTIONS TIMER
    ================================ */
+await initNativeShell();
+
 syncAuthFromStorage();
 setExamStateValue(getInitialExamState());
 applyExamState();
@@ -343,7 +346,9 @@ if (resultsFilter) {
 }
 
 window.addEventListener('pageshow', () => {
-    syncAuthFromStorage();
+    await initNativeShell();
+
+syncAuthFromStorage();
     if (!isAuthenticated()) {
         setExamState('locked');
     }

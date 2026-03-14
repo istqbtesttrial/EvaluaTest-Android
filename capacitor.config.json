@@ -1,5 +1,18 @@
 {
   "appId": "com.istqb.evaluatest",
   "appName": "EvaluaTest Android",
-  "webDir": "web"
+  "webDir": "web",
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#0f172a",
+      "showSpinner": false,
+      "androidScaleType": "CENTER_CROP"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#eff6ff",
+      "overlaysWebView": false
+    }
+  }
 }

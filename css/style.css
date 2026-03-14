@@ -1167,3 +1167,19 @@ header p, footer p { color: var(--app-muted); }
   .question-block { min-height: 48vh; padding: 1rem; }
   footer { padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
 }
+
+
+body.is-native-shell {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body.is-native-shell header {
+  padding-top: calc(1.25rem + env(safe-area-inset-top, 0px));
+}
+
+body.is-native-shell .question-nav-shell {
+  position: sticky;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+}
