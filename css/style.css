@@ -90,6 +90,15 @@ footer {
     display: none !important;
 }
 
+#login-section.hidden,
+#intro.hidden,
+#exam.hidden,
+#results.hidden,
+#exam-heading.hidden,
+#submit-summary.hidden {
+  display: none !important;
+}
+
 .skip-link {
     position: absolute;
     left: -999px;

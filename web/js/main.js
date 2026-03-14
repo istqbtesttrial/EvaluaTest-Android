@@ -3,6 +3,7 @@ import { validateCredentials } from './auth.js';
 import { EXAM_DURATION } from './constants.js';
 import {
   examHeading,
+  correctionDiv,
   examSection,
   introSection,
   loginBtn,
@@ -119,27 +120,32 @@ function applyExamState() {
 
     if (loginSection) {
         loginSection.classList.toggle('hidden', !isLocked);
+        loginSection.setAttribute('aria-hidden', isLocked ? 'false' : 'true');
     }
 
     if (introSection) {
         introSection.classList.toggle('hidden', !isIdle);
+        introSection.setAttribute('aria-hidden', isIdle ? 'false' : 'true');
     }
 
     if (examSection) {
         examSection.classList.toggle('hidden', !isRunning);
+        examSection.setAttribute('aria-hidden', isRunning ? 'false' : 'true');
     }
 
     if (examHeading) {
         examHeading.classList.toggle('hidden', !isRunning);
+        examHeading.setAttribute('aria-hidden', isRunning ? 'false' : 'true');
     }
 
     if (submitBtn) {
-        submitBtn.style.display = isRunning ? 'inline-block' : 'none';
+        submitBtn.style.display = isRunning && getSelectedQuestions().length <= 1 ? 'inline-block' : 'none';
     }
 
     if (resultsSection) {
         resultsSection.classList.toggle('hidden', !isResults);
         resultsSection.classList.toggle('mt-5', !isResults);
+        resultsSection.setAttribute('aria-hidden', isResults ? 'false' : 'true');
     }
 
     if (submitSummary) {
