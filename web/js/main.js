@@ -12,6 +12,8 @@ import {
   loginUsername,
   logoutBtn,
   mainContainer,
+  nextQuestionBtn,
+  prevQuestionBtn,
   questionsContainer,
   rememberMeCheckbox,
   resultsFilter,
@@ -30,7 +32,7 @@ import {
 } from './storage.js';
 import { renderDashboard } from './dashboard.js';
 import { renderCorrections, showResults } from './results.js';
-import { displayQuestions } from './question-renderer.js';
+import { displayQuestions, goToNextQuestion, goToPreviousQuestion } from './question-renderer.js';
 import { loadQuestionsFromMultipleJson as loadQuestionsFromMultipleJsonModule, retryExam as retryExamFlow, startExam as startExamFlow, startExamCompletion as startExamCompletionFlow } from './exam.js';
 import { collectUserAnswers, focusFirstQuestion, initProgressObserver, startTimer, updateProgress, updateProgressVisibility, updateTimerDisplay, updateTimerVisibility } from './timer-ui.js';
 import { completeExamSubmission } from './transitions.js';
@@ -348,6 +350,12 @@ window.addEventListener('pageshow', () => {
 });
 
 startBtn.addEventListener('click', startExam);
+if (nextQuestionBtn) {
+    nextQuestionBtn.addEventListener('click', () => goToNextQuestion(getSelectedQuestions()));
+}
+if (prevQuestionBtn) {
+    prevQuestionBtn.addEventListener('click', () => goToPreviousQuestion(getSelectedQuestions()));
+}
 submitBtn.addEventListener('click', handleSubmitClick);
 retryBtn.addEventListener('click', retryExam);
 questionsContainer.addEventListener('change', (event) => {

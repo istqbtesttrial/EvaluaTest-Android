@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>EvaluaTest - Examen blanc ISTQB V4 Foundation Level</title>
 
     <!-- === Google Fonts - Roboto === -->
@@ -28,7 +29,7 @@
     <link rel="stylesheet" href="css/style.css">
 
 </head>
-<body class="bg-light">
+<body class="bg-light app-shell">
 <a href="#exam" class="skip-link">Passer directement au questionnaire</a>
 
 <header class="text-center p-4 mb-3 bg-primary text-white animate__animated animate__fadeInDown">
@@ -36,7 +37,7 @@
     <p class="mb-0">Examen blanc ISTQB V4 Foundation Level</p>
 </header>
 
-<main class="container mb-5">
+<main class="container app-main mb-5">
     <section id="login-section" class="mb-5 animate__animated animate__fadeInUp" data-aos="zoom-in" data-aos-duration="800">
         <div class="login-card mx-auto">
             <div class="text-center mb-4">
@@ -116,7 +117,16 @@
     </section>
 
     <section id="exam" class="hidden" data-aos="fadeIn" data-aos-duration="700">
-        <h2 id="exam-heading" class="mb-4 text-center animate__animated animate__fadeInDown">Examen en cours</h2>
+        <div class="exam-topbar animate__animated animate__fadeInDown">
+            <div>
+                <p class="exam-kicker mb-1">Mode examen</p>
+                <h2 id="exam-heading" class="mb-0">Session en cours</h2>
+            </div>
+            <div class="exam-floating-status">
+                <span id="question-position" class="question-position">Question 1/40</span>
+                <span id="question-chapter" class="question-chapter">ISTQB Foundation</span>
+            </div>
+        </div>
 
         <div class="exam-progress" role="status" aria-live="polite">
             <div class="progress-meta">
@@ -149,6 +159,15 @@
                     <span id="summary-unanswered" class="summary-pill summary-pill-warning">Non répondues : 0</span>
                 </div>
             </div>
+        </div>
+
+        <div class="question-nav-shell">
+            <button id="prev-question-btn" type="button" class="btn btn-outline-secondary btn-lg question-nav-btn">
+                <i class="fas fa-arrow-left"></i> Précédent
+            </button>
+            <button id="next-question-btn" type="button" class="btn btn-dark btn-lg question-nav-btn">
+                Suivant <i class="fas fa-arrow-right"></i>
+            </button>
         </div>
 
         <div class="submit-container text-center mt-4">

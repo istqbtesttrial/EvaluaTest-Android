@@ -9,6 +9,7 @@ let allQuestions = [];
 let selectedQuestions = [];
 let isUserAuthenticated = false;
 let latestResultItems = [];
+let currentQuestionIndex = 0;
 
 export function getExamState() { return examState; }
 export function setExamStateValue(value) { examState = value; }
@@ -32,3 +33,6 @@ export function isAuthenticatedState() { return isUserAuthenticated; }
 export function setAuthenticatedState(value) { isUserAuthenticated = value; }
 export function getLatestResultItems() { return latestResultItems; }
 export function setLatestResultItems(value) { latestResultItems = value; }
+
+export function getCurrentQuestionIndex() { return currentQuestionIndex; }
+export function setCurrentQuestionIndex(value) { currentQuestionIndex = value; }

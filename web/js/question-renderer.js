@@ -1,7 +1,68 @@
-import { questionsContainer } from './dom.js';
+import {
+  nextQuestionBtn,
+  prevQuestionBtn,
+  questionChapter,
+  questionPosition,
+  questionsContainer,
+  submitBtn,
+} from './dom.js';
+import { getCurrentQuestionIndex, setCurrentQuestionIndex } from './state.js';
+
+function updateQuestionMeta(questions) {
+  const currentIndex = getCurrentQuestionIndex();
+  const total = questions.length;
+  const currentQuestion = questions[currentIndex];
+
+  if (questionPosition) {
+    questionPosition.textContent = `Question ${Math.min(currentIndex + 1, total)}/${total}`;
+  }
+
+  if (questionChapter) {
+    const chapter = currentQuestion?.chapterTitle || currentQuestion?.chapterId || 'Simulation ISTQB';
+    questionChapter.textContent = `${chapter}`;
+  }
+
+  if (prevQuestionBtn) {
+    prevQuestionBtn.disabled = currentIndex <= 0;
+  }
+
+  if (nextQuestionBtn) {
+    nextQuestionBtn.classList.toggle('hidden', currentIndex >= total - 1);
+  }
+
+  if (submitBtn) {
+    submitBtn.style.display = currentIndex >= total - 1 ? 'inline-block' : 'none';
+  }
+}
+
+export function showQuestionAtIndex(index, questions) {
+  const blocks = Array.from(questionsContainer.querySelectorAll('.question-block'));
+  if (!blocks.length) {
+    return;
+  }
+
+  const safeIndex = Math.max(0, Math.min(index, blocks.length - 1));
+  setCurrentQuestionIndex(safeIndex);
+
+  blocks.forEach((block, blockIndex) => {
+    block.classList.toggle('is-active', blockIndex === safeIndex);
+    block.classList.toggle('hidden', blockIndex !== safeIndex);
+  });
+
+  updateQuestionMeta(questions);
+}
+
+export function goToNextQuestion(questions) {
+  showQuestionAtIndex(getCurrentQuestionIndex() + 1, questions);
+}
+
+export function goToPreviousQuestion(questions) {
+  showQuestionAtIndex(getCurrentQuestionIndex() - 1, questions);
+}
 
 export function displayQuestions(questions) {
   questionsContainer.innerHTML = '';
+  setCurrentQuestionIndex(0);
 
   questions.forEach((q, index) => {
     const questionDiv = document.createElement('fieldset');
@@ -10,14 +71,19 @@ export function displayQuestions(questions) {
     questionDiv.setAttribute('aria-labelledby', `question-title-${index + 1}`);
     questionDiv.tabIndex = -1;
 
+    const questionHeader = document.createElement('div');
+    questionHeader.classList.add('question-card-header');
+
+    const questionIndexChip = document.createElement('span');
+    questionIndexChip.classList.add('question-index-chip');
+    questionIndexChip.textContent = `Question ${index + 1}`;
+
     const legend = document.createElement('legend');
     legend.id = `question-title-${index + 1}`;
-    legend.textContent = `Question ${index + 1} :`;
-    questionDiv.appendChild(legend);
+    legend.textContent = q.chapterTitle || 'Question d’examen';
 
-    const aosEffect = index % 2 === 0 ? 'fade-right' : 'fade-left';
-    questionDiv.setAttribute('data-aos', aosEffect);
-    questionDiv.setAttribute('data-aos-duration', '600');
+    questionHeader.append(questionIndexChip, legend);
+    questionDiv.appendChild(questionHeader);
 
     const questionContent = document.createElement('div');
     questionContent.classList.add('question-content');
@@ -97,13 +163,19 @@ export function displayQuestions(questions) {
       radio.classList.add('me-2');
       radio.setAttribute('aria-describedby', `question-title-${index + 1}`);
 
+      const choiceBody = document.createElement('span');
+      choiceBody.classList.add('choice-body');
+      choiceBody.textContent = choiceText;
+
       label.appendChild(radio);
-      label.appendChild(document.createTextNode(choiceText));
+      label.appendChild(choiceBody);
       questionDiv.appendChild(label);
     });
 
     questionsContainer.appendChild(questionDiv);
   });
+
+  showQuestionAtIndex(0, questions);
 
   if (window.AOS) {
     AOS.refresh();
